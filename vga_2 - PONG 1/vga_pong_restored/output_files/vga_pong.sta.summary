@@ -1,0 +1,89 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : -10.786
+TNS   : -483.587
+
+Type  : Slow 1200mV 85C Model Setup 'SYNC:C3|HPOS[0]'
+Slack : 2.656
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'SYNC:C3|HPOS[0]'
+Slack : -6.262
+TNS   : -17.457
+
+Type  : Slow 1200mV 85C Model Hold 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.160
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'SYNC:C3|HPOS[0]'
+Slack : 0.120
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.934
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 19.582
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : -9.903
+TNS   : -445.230
+
+Type  : Slow 1200mV 0C Model Setup 'SYNC:C3|HPOS[0]'
+Slack : 2.033
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'SYNC:C3|HPOS[0]'
+Slack : -5.477
+TNS   : -15.226
+
+Type  : Slow 1200mV 0C Model Hold 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.034
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'SYNC:C3|HPOS[0]'
+Slack : -0.322
+TNS   : -2.288
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.943
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 19.580
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : -4.908
+TNS   : -247.205
+
+Type  : Fast 1200mV 0C Model Setup 'SYNC:C3|HPOS[0]'
+Slack : 1.602
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'SYNC:C3|HPOS[0]'
+Slack : -3.446
+TNS   : -9.798
+
+Type  : Fast 1200mV 0C Model Hold 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.186
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'SYNC:C3|HPOS[0]'
+Slack : 0.119
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.611
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'C1|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 19.662
+TNS   : 0.000
+
+------------------------------------------------------------

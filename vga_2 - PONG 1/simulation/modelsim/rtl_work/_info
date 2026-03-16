@@ -1,0 +1,186 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dW:/Work/Electronics/FPGA/vga_2 - PONG 1/simulation/modelsim
+Pmy
+Z1 DPx4 ieee 11 numeric_std 0 22 :ASDNFgHXf_ih3J@9F3Ze1
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+w1549781514
+R0
+8W:/Work/Electronics/FPGA/vga_2 - PONG 1/graphic.vhd
+FW:/Work/Electronics/FPGA/vga_2 - PONG 1/graphic.vhd
+l0
+L6
+V0c`H_6AOY<`e_^9:5hE;h0
+!s100 ajh5N[SAChaEjkBJYoma21
+Z4 OV;C;10.5b;63
+33
+b1
+Z5 !s110 1679660584
+!i10b 1
+Z6 !s108 1679660584.000000
+!s90 -reportprogress|300|-2008|-work|work|W:/Work/Electronics/FPGA/vga_2 - PONG 1/graphic.vhd|
+!s107 W:/Work/Electronics/FPGA/vga_2 - PONG 1/graphic.vhd|
+!i113 1
+Z7 o-2008 -work work
+Z8 tExplicit 1 CvgOpt 0
+vpll_altpll
+!s110 1679660583
+!i10b 1
+!s100 AbjIBC=<kahL?oEdo7Ziz3
+I?hhkAY_QbHH]Roh]JIN^J2
+VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1549150313
+8W:/Work/Electronics/FPGA/vga_2 - PONG 1/db/pll_altpll.v
+FW:/Work/Electronics/FPGA/vga_2 - PONG 1/db/pll_altpll.v
+L0 29
+OV;L;10.5b;63
+r1
+!s85 0
+31
+!s108 1679660582.000000
+!s107 W:/Work/Electronics/FPGA/vga_2 - PONG 1/db/pll_altpll.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+W:/Work/Electronics/FPGA/vga_2 - PONG 1/db|W:/Work/Electronics/FPGA/vga_2 - PONG 1/db/pll_altpll.v|
+!i113 1
+o-vlog01compat -work work
+!s92 -vlog01compat -work work {+incdir+W:/Work/Electronics/FPGA/vga_2 - PONG 1/db}
+tCvgOpt 0
+Eramtest
+Z9 w1549771956
+R1
+Z10 DPx4 ieee 15 std_logic_arith 0 22 [G314=:2zXJ`VORJe1J@Z1
+Z11 DPx4 ieee 18 std_logic_unsigned 0 22 ;eZjO2D4ZDz<]0>8AL<ne1
+R2
+R3
+R0
+Z12 8W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_ramboat.vhd
+Z13 FW:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_ramboat.vhd
+l0
+L7
+VAcC<FW>PZP^lOOkg;jB6o1
+!s100 n<GfH03G`<0@NL[KIc4Tz3
+R4
+33
+R5
+!i10b 1
+Z14 !s108 1679660583.000000
+Z15 !s90 -reportprogress|300|-2008|-work|work|W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_ramboat.vhd|
+Z16 !s107 W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_ramboat.vhd|
+!i113 1
+R7
+R8
+Artl
+R1
+R10
+R11
+R2
+R3
+DEx4 work 7 ramtest 0 22 AcC<FW>PZP^lOOkg;jB6o1
+l21
+L18
+Vn_Xi@?:jL1a1gQ^aJmQ7e0
+!s100 [WcVM;]^n8T[onIVcO1cf0
+R4
+33
+R5
+!i10b 1
+R14
+R15
+R16
+!i113 1
+R7
+R8
+Erom32x8
+Z17 w1549600124
+R1
+R10
+R11
+R2
+R3
+R0
+Z18 8W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_rom.vhd
+Z19 FW:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_rom.vhd
+l0
+L14
+V7[_I5S9GbZo2LRQKVU`0?1
+!s100 1VaeH`c2CV_RIOE:W[8k]2
+R4
+33
+R5
+!i10b 1
+R6
+Z20 !s90 -reportprogress|300|-2008|-work|work|W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_rom.vhd|
+Z21 !s107 W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_rom.vhd|
+!i113 1
+R7
+R8
+Asevenseg
+R1
+R10
+R11
+R2
+R3
+DEx4 work 7 rom32x8 0 22 7[_I5S9GbZo2LRQKVU`0?1
+l65
+L21
+Vi6j12J6AB1]^9;genTEW_3
+!s100 7<Xkl63DLnF>Zg09KXl0k1
+R4
+33
+R5
+!i10b 1
+R6
+R20
+R21
+!i113 1
+R7
+R8
+Evga_pong
+Z22 w1549784364
+R1
+R2
+R3
+R0
+Z23 8W:/Work/Electronics/FPGA/vga_2 - PONG 1/main.vhd
+Z24 FW:/Work/Electronics/FPGA/vga_2 - PONG 1/main.vhd
+l0
+L6
+V5U<n1RCfl_nURHWzbl6zQ0
+!s100 [bc]e7dea?Sb^YKe7X4jm3
+R4
+33
+R5
+!i10b 1
+R6
+Z25 !s90 -reportprogress|300|-2008|-work|work|W:/Work/Electronics/FPGA/vga_2 - PONG 1/main.vhd|
+Z26 !s107 W:/Work/Electronics/FPGA/vga_2 - PONG 1/main.vhd|
+!i113 1
+R7
+R8
+Amain
+R1
+R2
+R3
+DEx4 work 8 vga_pong 0 22 5U<n1RCfl_nURHWzbl6zQ0
+l74
+L21
+V__X;WUa^_YYTYX4c7TH:11
+!s100 ]8<94oNB[6EW]@SO5IL7E3
+R4
+33
+R5
+!i10b 1
+R6
+R25
+R26
+!i113 1
+R7
+R8

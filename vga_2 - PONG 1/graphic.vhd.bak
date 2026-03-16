@@ -1,0 +1,25 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+package MY is
+	procedure SQ(signal XCur, Ycur, Xpos, Ypos: in integer; signal R, G, B: out std_logic; signal draw: out std_logic; signal SWTS: std_logic_vector(2 downto 0));
+end MY;
+
+package body MY is
+	
+	procedure SQ(signal XCur, Ycur, Xpos, Ypos: in integer; signal R, G, B: out std_logic; signal draw: out std_logic; signal SWTS: std_logic_vector(2 downto 0)) is
+	begin
+		if((Xcur>Xpos and Xcur<Xpos+100) and (Ycur>Ypos and Ycur<Ypos+100)) then
+			R<=SWTS(0);
+			G<=SWTS(1);
+			B<=SWTS(2);
+			DRAW<='1';
+		else
+			DRAW<='0';
+		
+		end if;
+		
+	end SQ;
+	
+end MY;

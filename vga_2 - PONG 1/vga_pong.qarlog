@@ -1,0 +1,36 @@
+Quartus Prime Archive log --	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qarlog
+
+Archive:	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qar
+Date:		Thu Feb 07 03:34:25 2019
+Quartus Prime		18.1.0 Build 625 09/12/2018 SJ Lite Edition
+
+	=========== Files Selected: ===========
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/graphic.vhd
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/main.vhd
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/pll.cmp
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/pll.ppf
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/pll.qip
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/pll.vhd
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/pll_syn.v
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/signalprobe_qsf.tcl
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_engine.vhd
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qpf
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qsf
+W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_rom.vhd
+c:/intelfpga_lite/18.1/quartus/bin64/assignment_defaults.qdf
+	======= Total: 13 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Sat Feb 09 11:31:08 2019
+Source archive file:	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qar
+Archive was extracted into	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong_restored/
+		 - successfully.
+
+
+******* Archived project restoration attempt on Wed Mar 15 22:01:37 2023
+Source archive file:	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong.qar
+Archive was extracted into	W:/Work/Electronics/FPGA/vga_2 - PONG 1/vga_pong_restored/
+		 - successfully.

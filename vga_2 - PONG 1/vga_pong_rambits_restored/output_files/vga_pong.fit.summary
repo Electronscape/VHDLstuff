@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu Mar 16 22:28:51 2023
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : vga_pong
+Top-level Entity Name : vga_pong
+Family : Cyclone IV E
+Device : EP4CE6E22C8
+Timing Models : Final
+Total logic elements : 2,328 / 6,272 ( 37 % )
+    Total combinational functions : 2,304 / 6,272 ( 37 % )
+    Dedicated logic registers : 238 / 6,272 ( 4 % )
+Total registers : 238
+Total pins : 14 / 92 ( 15 % )
+Total virtual pins : 0
+Total memory bits : 12,288 / 276,480 ( 4 % )
+Embedded Multiplier 9-bit elements : 0 / 30 ( 0 % )
+Total PLLs : 1 / 2 ( 50 % )

@@ -1,0 +1,333 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+use work.my.all;
+
+entity sync is
+	port(
+		CLK: in std_logic;
+		hsync, vsync: out std_logic;
+		
+		R,G,B : out std_logic;
+		P1LEFT: in std_logic;
+		P1RIGHT: in std_logic;
+		P1UP: in std_logic;
+		P1DOWN: in std_logic;
+		SWS: in std_logic_vector(2 downto 0)
+	);
+	
+end sync;
+
+architecture MAIN of SYNC is
+	signal HPOS: integer range 0 to 2000 :=0; -- horz full period
+	signal VPOS: integer range 0 to 2000 :=0;  -- 1px [480px] 38px 3px
+	signal off: std_logic:='0';
+	
+	signal SQ_X1: integer range 0 to 2000 :=500;
+	signal SQ_Y1: integer range 0 to 2000 :=200;
+	
+	signal DRAW: std_logic;
+	signal Rd, Gd, Bd: std_logic;
+	
+	signal fR, fG, fB: std_logic;
+	signal bb: unsigned (2 downto 0);
+	signal bb2, bb3: integer range 0 to 62;
+	signal bbstart: unsigned (2 downto 0);
+	
+	
+	signal flip: std_logic;
+	signal flips: std_logic;
+	
+	signal bR1, bG1, bB1: std_logic;
+	
+	-- MODE 0: 320 x 240 @ 60hz
+	-- MODE 1: 640 x 480 @ 60hz
+	-- MODE 2: 800 x 600 @ 60hz
+	-- MODE 3: 1280 x 1024 @ 60hz
+	-- DONT FORGET TO CHANGE THE PLL
+	signal VGA_MODE: integer range 0 to 3 := 1;
+	
+	
+	--signal SWTS: std_logic_vector(2 downto 0);
+	
+begin
+	SQ(HPOS, VPOS, SQ_X1, SQ_Y1, Rd, Gd, Bd, DRAW, SWS);
+	--SQ_X1<=800;
+	--SQ_Y1<=400;
+	fR <= bb(0);
+	fG <= bb(1);
+	fB <= bb(2);
+			
+	process(CLK)
+	begin
+		if(CLK'EVENT and CLK='1') then
+			
+			-- box graphics draw time
+			
+			if(DRAW='1')then
+				R<=Rd;
+				G<=Gd;
+				B<=Bd;
+				bR1 <= Rd;
+				bG1 <= Gd;
+				bB1 <= Bd;
+			else
+				R<=fR;
+				G<=fG;
+				B<=fB;
+				bR1 <= fR;
+				bG1 <= fG;
+				bB1 <= fB;
+			end if;
+			
+		
+			-- active screen bits
+			-- do a cross hair thinggy
+			-- front porch + sync + back porch
+			if(VPOS<130 or VPOS>399)then
+				R<='1';
+				G<='1';
+				B<='1';
+			end if;
+			
+			flip <= not flip;
+			if(flip='0')then
+				R <= flip;
+				G <= flip;
+				B <= flip;
+			end if;
+			
+			
+			if(VPOS>132 and VPOS<400 and HPOS>480)then
+				R<=bR1;
+				G<=bG1;
+				B<=bB1;
+			end if;
+			
+			if((VPOS>130 and VPOS<133) or ((VPOS>399) and (VPOS<402)))then
+				R <= '1';
+				G <= '1';
+				B <= '1';
+			end if;
+			if((HPOS=(SQ_X1) or VPOS=(SQ_Y1)) and flip='1')then
+				R<='0';
+				G<='1';
+				B<='0';
+			end if;
+			
+			-- interface time logic...
+			if(HPOS=2) then
+				if(bb2< 6)then
+					bb2 <= bb2 +1;
+				else
+					bb2 <= 0;
+					bb <= bb + 1;
+				end if;
+			end if;
+			
+			-- the vsync at the top (should be at the end of the screen draw right?)
+			--VSYNC::
+			if(VPOS=1 and HPOS=1) then
+			
+				--bbstart <= (others =>'0');--bbstart +1;
+				bb3 <= bb3 +1;
+				if(bb3 = 4)then
+					bb3 <= 0;
+					bbstart <= bbstart +1;
+				end if;
+				bb <= bbstart;--(others =>'0');
+				bb2 <= 0;
+				
+				flips<='0';
+				if(P1LEFT='0')then
+					SQ_X1 <= SQ_X1 - 5;
+				end if;
+				
+				if(P1RIGHT='0')then
+					SQ_X1 <= SQ_X1 + 5;
+				end if;
+				
+				if(P1UP='0')then
+					SQ_Y1 <= SQ_Y1 - 1;
+				end if;
+				
+				if(P1DOWN='0')then
+					SQ_Y1 <= SQ_Y1 + 1;
+				end if;
+			end if;
+			
+			
+			------------------------------------------------------
+			if(VGA_MODE=0) then	-- 320 x 240 @ 60hz
+				-- From left to right --
+				if(HPOS < 400)then	-- beam from left to right
+					HPOS <= HPOS +1;
+				
+				else
+					HPOS <= 0;			-- beam back to left
+					flips <= not flips;
+					flip <= flips;
+					if(VPOS < 286)then	-- next line down
+						VPOS <= VPOS +1;
+					else
+						VPOS <= 0;		-- back to top line
+					
+					end if;
+				end if;
+
+				if(HPOS>4 and HPOS<52) then -- 160 / 48 + 112px sync
+					HSYNC <= '0';
+				else 
+					HSYNC <= '1';
+				end if;
+		
+				if(VPOS>2 and VPOS<13) then	-- VSYNC
+					VSYNC <= '0';
+				else 
+					VSYNC <= '1';
+				end if;
+				
+				if((HPOS>0 and HPOS<5) or (VPOS>0 and VPOS<5))then --28 / 48
+					R<='0';
+					G<='0';
+					B<='0';
+				end if;
+			end if;
+			
+			------------------------------------------------------
+			if(VGA_MODE=1) then	-- 640 x 480 @ 60hz
+				-- From left to right --
+				if(HPOS < 800)then	-- beam from left to right
+					HPOS <= HPOS +1;
+				
+				else
+					HPOS <= 0;			-- beam back to left
+					flips <= not flips;
+					flip <= flips;
+					if(VPOS < 524)then	-- next line down
+						VPOS <= VPOS +1;
+					else
+						VPOS <= 0;		-- back to top line
+					
+					end if;
+				end if;
+
+				if(HPOS>15 and HPOS<113) then -- 160 / 48 + 112px sync
+					HSYNC <= '0';
+				else 
+					HSYNC <= '1';
+				end if;
+		
+				if(VPOS>10 and VPOS<13) then	-- VSYNC
+					VSYNC <= '0';
+				else 
+					VSYNC <= '1';
+				end if;
+				
+				-- starting X on the screen is 160
+				-- starting Y on the screen is 44
+				if((HPOS>0 and HPOS<160) or (VPOS>0 and VPOS<44))then --28 / 48
+					R<='0';
+					G<='0';
+					B<='0';
+				end if;
+			end if;
+			------------------------------------------------------
+			if(VGA_MODE=2) then	-- 800 x 600 @ 60hz
+				-- From left to right --
+				if(HPOS < 1055)then	-- beam from left to right
+					HPOS <= HPOS +1;
+				
+				else
+					HPOS <= 0;			-- beam back to left
+					flips <= not flips;
+					flip <= flips;
+					if(VPOS < 628)then	-- next line down
+						VPOS <= VPOS +1;
+					else
+						VPOS <= 0;		-- back to top line
+					
+					end if;
+				end if;
+
+				if(HPOS>39 and HPOS<168) then -- 160 / 48 + 112px sync
+					HSYNC <= '1';
+				else 
+					HSYNC <= '0';
+				end if;
+		
+				if(VPOS>1 and VPOS<5) then	-- VSYNC
+					VSYNC <= '1';
+				else 
+					VSYNC <= '0';
+				end if;
+				
+				if((HPOS>0 and HPOS<257) or (VPOS>0 and VPOS<29))then --28 / 48
+					R<='0';
+					G<='0';
+					B<='0';
+				end if;
+			end if;
+			
+			------------------------------------------------------
+			if(VGA_MODE=3) then	-- 1280 x 1024 @ 60hz
+				-- From left to right --
+				if(HPOS < 1687)then	-- beam from left to right
+					HPOS <= HPOS +1;
+				
+				else
+					HPOS <= 0;			-- beam back to left
+					flips <= not flips;
+					flip <= flips;
+					if(VPOS < 1066)then	-- next line down
+						VPOS <= VPOS +1;
+					else
+						VPOS <= 0;		-- back to top line
+					
+					end if;
+				end if;
+
+				if(HPOS>47 and HPOS<160) then -- 160 / 48 + 112px sync
+					HSYNC <= '1';
+				else 
+					HSYNC <= '0';
+				end if;
+		
+				if(VPOS>0 and VPOS<3) then	-- VSYNC
+					VSYNC <= '1';
+				else 
+					VSYNC <= '0';
+				end if;
+				
+				if((HPOS>0 and HPOS<408) or (VPOS>0 and VPOS<42))then --28 / 48
+					R<='0';
+					G<='0';
+					B<='0';
+				end if;
+			end if;
+			
+		
+		
+		end if;
+		
+		
+		
+	end process;
+end MAIN;			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
